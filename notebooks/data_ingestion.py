@@ -73,3 +73,27 @@ print("SHAPE:",df['10_benchmark_indices'].shape)
 print("DATA TYPES:",df['10_benchmark_indices'].dtypes)
 print(df['10_benchmark_indices'].head())
 # ANOMALY: date column data type is str
+
+print("EXPORING FUND MASTER DATASET")
+fund_master = df['01_fund_master']
+
+print(fund_master['fund_house'].unique(), end="\n\n")
+print(fund_master['category'].unique(), end="\n\n")
+print(fund_master['sub_category'].unique(), end="\n\n")
+print(fund_master['risk_category'].unique())
+
+# VALIDATE AMFI CODES IN FUND MASTER AND NAV HISTORY DATASETS
+fund_codes = set(df['01_fund_master']['amfi_code'])
+nav_codes = set(df['02_nav_history']['amfi_code'])
+missing_codes = fund_codes - nav_codes
+print("Missing codes:", len(missing_codes))
+print(missing_codes)
+print()
+# DATA QUALITY SUMMARY
+print("""
+      Data quality checks were performed on all datasets. Most datasets were structurally consistent with appropriate
+      column types and no major integrity issues. Several date-related columns (date, month, transaction_date, portfolio_date) 
+      were stored as string objects and may require conversion to datetime format for analysis. The `yoy_growth_pct` column in the monthly 
+      SIP inflows dataset contained 12 missing values (25% of records). Validation of AMFI scheme codes confirmed that all codes present 
+      in `fund_master` were found in `nav_history`, indicating successful linkage between scheme metadata and NAV records.
+""")
